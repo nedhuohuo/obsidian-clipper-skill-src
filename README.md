@@ -6,6 +6,7 @@
 
 - 一个 Codex/OpenClaw skill：用于识别“收藏/收录/保存到 Obsidian”的意图，并按工作流生成内容
 - 一个落盘脚本：`scripts/clip_url.py`（stdlib-only，负责安全文件名、创建目录、写入 Markdown）
+- 默认行为：作为 skill 使用时，收藏链接会生成摘要（除非用户明确说不要）
 
 ## 目录结构
 
@@ -39,7 +40,9 @@ python3 scripts/clip_url.py \
 - `--title`：标题（不传默认用站点 host）
 - `--tags`：标签（逗号/分号/空格分隔均可，`#tag` 也可）
 - `--note`：附注（会写入 `## Note`）
+- `--summary`：总结文本（可直接传；与 `--summary-file` 二选一即可）
 - `--summary-file`：总结文件路径（UTF-8 文本；由 agent 生成总结后写到该文件）
+- `--require-summary`：强制要求摘要非空（缺失则退出非 0；建议在 skill 调用时开启）
 - `--no-fetch`：不抓取网页正文，只写元信息/总结/附注
 
 示例（带总结与备注）：
@@ -67,4 +70,3 @@ python3 scripts/clip_url.py \
 
 - `scripts/clip_url.py` 自带非常轻量的 HTML -> 文本抽取，适合“尽快落盘”和“可回看”场景。
 - 页面动态加载、反爬或需要登录时，建议按 `references/extraction-notes.md` 的策略处理（必要时询问用户是否允许使用浏览器类 skill）。
-

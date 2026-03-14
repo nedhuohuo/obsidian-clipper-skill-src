@@ -43,7 +43,8 @@ description: Save (clip) web articles into an Obsidian vault as clean Markdown w
    - 抓不到（反爬/登录/动态加载）就提示用户，并可改用 agent-browser（若已安装且用户允许）。
 3) 生成 Markdown：
    - 顶部 YAML frontmatter：title、date、source、tags
-   - 正文：AI 总结（要点/行动项/金句可选）+ 原文摘录（精简）
+   - 正文：AI 总结（默认必做；要点/行动项/金句可选）+ 原文摘录（精简）
+   - 只有当用户明确表示“不需要摘要/不要总结/只保存原文”时，才允许跳过摘要
 4) 调用脚本落盘到 Obsidian vault。
 
 ## 落盘脚本
@@ -51,7 +52,7 @@ description: Save (clip) web articles into an Obsidian vault as clean Markdown w
 优先用：`scripts/clip_url.py`
 
 - 该脚本负责：生成安全文件名、创建目录、写入 markdown。
-- 文章“总结内容”由你生成后传给脚本（或先写原文，后续再补总结）。
+- 文章“总结内容”由你生成后传给脚本（默认必须提供；除非用户明确说不要摘要）。
 
 用法示例：
 
@@ -60,7 +61,8 @@ export OBSIDIAN_VAULT="/ABS/PATH/TO/YourVault"
 python3 skills/obsidian-clipper/scripts/clip_url.py \
   --url "https://example.com" \
   --tags "tag1,tag2" \
-  --summary-file "/tmp/summary.md"
+  --summary-file "/tmp/summary.md" \
+  --require-summary
 ```
 
 如需更强的正文抽取/排障，读：`references/extraction-notes.md`。
